@@ -19,7 +19,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Buka `http://localhost:4000/NAMA-REPO/` di browser.
+Buka `http://localhost:4000/cobadocs/` di browser.
 
 ## Pencarian tidak menemukan halaman baru
 
