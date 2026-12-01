@@ -23,23 +23,23 @@ Seluruh tampilan ditulis sendiri, jadi semua file ada di repositori ini dan bisa
 
 ## Mengubah warna
 
-Buka `assets/css/style.css`. Di bagian atas ada dua blok token: `:root` untuk mode terang dan `[data-theme="dark"]` untuk mode gelap. Namanya mengikuti konvensi shadcn/ui, dan nilainya memakai format `oklch`.
+Buka `assets/css/style.css`. Di bagian atas ada dua blok token: `:root` untuk mode terang dan `[data-theme="dark"]` untuk mode gelap. Namanya mengikuti konvensi shadcn/ui, dan nilainya memakai format `oklch`. Tema yang dipakai saat ini adalah **Vermillion**.
 
 ```css
 :root {
-  --background: oklch(1 0 0);                  /* latar halaman */
-  --foreground: oklch(0.3211 0 0);             /* warna teks */
-  --primary: oklch(0.6231 0.188 259.8145);     /* tombol dan aksen utama */
-  --accent: oklch(0.9514 0.025 236.8242);      /* latar lembut: menu aktif, hover */
-  --muted-foreground: oklch(0.551 0.0234 264.3637); /* teks redup */
+  --background: oklch(0.9787 0.0017 247.8391);   /* latar halaman */
+  --foreground: oklch(0.2213 0.0066 258.3651);   /* warna teks */
+  --primary: oklch(0.5895 0.1791 31.9223);       /* tombol dan aksen utama */
+  --accent: oklch(0.9599 0.0025 228.7845);       /* latar lembut: hover */
+  --muted-foreground: oklch(0.6306 0.0158 254.6546); /* teks redup */
 }
 ```
 
-Untuk mengganti tema, tempel token baru dari generator seperti shadcnblocks.com ke dua blok tersebut. Warna tautan memakai `--link`, yang sengaja dibuat sedikit lebih gelap dari `--primary` agar mudah dibaca.
+Untuk mengganti tema, tempel token baru dari generator seperti shadcnblocks.com ke dua blok tersebut. Warna tautan memakai `--link`, yang menunjuk ke `--chart-5` agar kontrasnya tetap nyaman dibaca.
 
 ## Mengubah font
 
-Font dimuat dari Google Fonts lewat tag `<link>` di `_layouts/default.html`: Inter untuk teks, JetBrains Mono untuk kode, dan Source Serif 4 untuk kutipan. Untuk mengganti font:
+Font dimuat dari Google Fonts lewat tag `<link>` di `_layouts/default.html`: DM Sans untuk teks, DM Mono untuk kode, dan DM Serif Text untuk kutipan. Untuk mengganti font:
 
 1. Ubah alamat Google Fonts di `_layouts/default.html`.
 2. Ubah `--font-sans`, `--font-serif`, atau `--font-mono` di `:root`.
