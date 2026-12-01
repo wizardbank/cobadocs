@@ -3,37 +3,23 @@ description: Pusat dokumentasi dan pengetahuan tim kami
 url: "https://wizardbank.github.io"
 baseurl: "/cobadocs"
 
-remote_theme: just-the-docs/just-the-docs
-plugins:
-  - jekyll-remote-theme
-  - jekyll-seo-tag
+# Dipakai untuk tautan "Edit halaman ini" dan ikon GitHub
+repo: "wizardbank/cobadocs"
+branch: "main"
 
-search_enabled: true
-heading_anchors: true
-back_to_top: true
-back_to_top_text: "Kembali ke atas"
-color_scheme: brand   # skema warna ada di _sass/color_schemes/brand.scss
+footer: "Dibuat dengan Markdown dan GitHub Pages."
 
-footer_content: "Dibuat dengan Markdown dan GitHub Pages."
-
-aux_links:
-  "Repositori GitHub":
-    - "https://github.com/wizardbank/cobadocs"
-
-callouts_level: quiet
-callouts:
-  note:
-    title: Catatan
-    color: blue
-  important:
-    title: Penting
-    color: yellow
-  warning:
-    title: Peringatan
-    color: red
+# Tidak memakai tema apa pun: semua tampilan ada di _layouts, _includes, dan assets.
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  syntax_highlighter: rouge
 
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor/
+  - node_modules/

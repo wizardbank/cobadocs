@@ -1,0 +1,18 @@
+<nav class="sidebar" aria-label="Navigasi dokumentasi">
+  <a class="nav-home{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Beranda</a>
+  {% for sec in site.data.navigation %}
+    {% assign items = site.pages | where: "section", sec.title | sort: "order" %}
+    {% if items.size > 0 %}
+    <div class="nav-section">
+      <div class="nav-title">{{ sec.title }}</div>
+      <ul>
+        {% for p in items %}
+        <li>
+          <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} class="active" aria-current="page"{% endif %}>{{ p.title }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  {% endfor %}
+</nav>

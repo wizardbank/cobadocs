@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign first_sec = site.data.navigation.first %}
+{% assign first_items = site.pages | where: "section", first_sec.title | sort: "order" %}
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Dokumentasi</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      {% if first_items.size > 0 %}
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ first_items.first.url | relative_url }}">Mulai membaca</a>
+        <span class="hero-hint">atau tekan <kbd>/</kbd> untuk mencari</span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="home-grid">
+    {% for sec in site.data.navigation %}
+      {% assign items = site.pages | where: "section", sec.title | sort: "order" %}
+      {% if items.size > 0 %}
+      <div class="card">
+        <h2 class="card-title">{{ sec.title }}</h2>
+        <ul class="card-list">
+          {% for p in items %}
+          <li>
+            <a href="{{ p.url | relative_url }}">
+              <span class="card-link-title">{{ p.title }}</span>
+              {% if p.description %}<span class="card-link-desc">{{ p.description }}</span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </section>
+
+  {% if content != blank %}
+  <div class="prose home-prose">{{ content }}</div>
+  {% endif %}
+</main>

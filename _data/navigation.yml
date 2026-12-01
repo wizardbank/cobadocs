@@ -1,0 +1,4 @@
+# Urutan bagian (section) di sidebar.
+# Nilai "title" harus sama persis dengan "section:" di front matter halaman.
+- title: Panduan
+- title: FAQ

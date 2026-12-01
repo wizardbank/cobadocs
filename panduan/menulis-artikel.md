@@ -1,26 +1,17 @@
 ---
+layout: doc
 title: Menulis Artikel Baru
-parent: Panduan
-nav_order: 1
----
-
-# Menulis Artikel Baru
-{: .no_toc }
-
-## Daftar isi
-{: .no_toc .text-delta }
-
-1. TOC
-{:toc}
-
+description: Template front matter dan contoh elemen Markdown yang didukung.
+section: Panduan
+order: 2
 ---
 
 ## Langkah singkat
 
-1. Buat file `.md` baru di folder yang sesuai (misalnya `panduan/`).
+1. Buat file `.md` baru di folder bagian yang sesuai, misalnya `panduan/`.
 2. Tambahkan *front matter* di bagian paling atas file.
-3. Tulis isi artikel dengan Markdown.
-4. *Commit* dan *push* ke GitHub.
+3. Tulis isi dengan Markdown.
+4. *Commit* dan *push*.
 
 ## Template front matter
 
@@ -28,20 +19,36 @@ Salin blok ini ke bagian paling atas file baru:
 
 ```yaml
 ---
+layout: doc
 title: Judul Artikel
-parent: Panduan        # nama halaman induk (opsional)
-nav_order: 3           # urutan di menu (opsional)
+description: Ringkasan satu kalimat (opsional).
+section: Panduan
+order: 3
 ---
 ```
+
+| Kolom | Fungsi |
+|---|---|
+| `layout` | Selalu `doc` untuk halaman dokumentasi |
+| `title` | Judul halaman dan teks di menu |
+| `description` | Kalimat pembuka di bawah judul, juga tampil di beranda |
+| `section` | Nama bagian di sidebar (harus ada di `_data/navigation.yml`) |
+| `order` | Urutan di dalam bagian (angka kecil tampil lebih dulu) |
+
+Judul `# H1` tidak perlu ditulis di isi, karena sudah dibuat otomatis dari `title`. Mulailah isi dengan `##`.
 
 ## Contoh elemen Markdown
 
 ### Teks dan daftar
 
-Teks **tebal**, *miring*, dan `kode inline`.
+Teks **tebal**, *miring*, `kode inline`, dan [tautan](https://github.com).
 
 - Item pertama
 - Item kedua
+  - Sub-item
+
+1. Langkah satu
+2. Langkah dua
 
 ### Blok kode
 
@@ -51,27 +58,38 @@ git commit -m "Tambah artikel baru"
 git push
 ```
 
-### Callout (kotak catatan)
+Setiap blok kode punya tombol **Salin** di pojok kanan atas.
+
+### Kotak catatan
+
+Tulis `{: .note }`, `{: .important }`, atau `{: .warning }` tepat di atas paragraf, tanpa baris kosong di antaranya:
+
+```markdown
+{: .note }
+Ini catatan biasa.
+```
+
+Hasilnya:
 
 {: .note }
-Ini adalah catatan biasa.
+Ini catatan biasa untuk informasi tambahan.
 
 {: .important }
-Ini informasi penting.
+Ini informasi penting yang jangan sampai terlewat.
 
 {: .warning }
-Ini peringatan.
-
-### Tabel
-
-| Kolom A | Kolom B |
-|---------|---------|
-| Isi 1   | Isi 2   |
+Ini peringatan tentang hal yang bisa menimbulkan masalah.
 
 ### Gambar
 
 Simpan gambar di folder `assets/images/`, lalu panggil dengan:
 
+{% raw %}
 ```markdown
 ![Deskripsi gambar]({{ "/assets/images/nama-file.png" | relative_url }})
 ```
+{% endraw %}
+
+### Kutipan
+
+> Dokumentasi yang baik menghemat waktu semua orang.

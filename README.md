@@ -1,20 +1,28 @@
 # Knowledge Base
 
-Knowledge base berbasis Markdown dengan Jekyll dan tema [Just the Docs](https://just-the-docs.com), dihosting di GitHub Pages.
+Knowledge base berbasis Markdown dengan Jekyll di GitHub Pages. Seluruh HTML, CSS, dan JavaScript ditulis sendiri, tanpa tema pihak ketiga.
 
 ## Cara memasang
 
-1. Buat repositori baru di GitHub.
-2. Upload semua file proyek ini ke repositori.
-3. Edit `_config.yml`: ganti `wizardbank` dan `cobadocs`.
-4. Buka **Settings → Pages**, pada *Build and deployment* pilih:
+1. Hapus semua file lama di repositori (jika ada), lalu upload seluruh isi proyek ini.
+2. Pastikan `url`, `baseurl`, dan `repo` di `_config.yml` sudah benar.
+3. Buka **Settings → Pages**:
    - Source: **Deploy from a branch**
    - Branch: **main**, folder **/ (root)**
-5. Tunggu 1 sampai 3 menit. Situs akan aktif di `https://wizardbank.github.io/cobadocs/`.
+4. Tunggu 1 sampai 3 menit. Situs aktif di `https://wizardbank.github.io/cobadocs/`.
 
-## Menambah konten
+## Menambah halaman
 
-Lihat halaman *Panduan → Menulis Artikel Baru* di dalam situs.
+Buat file `.md` di folder bagian yang sesuai dengan front matter:
+
+```yaml
+---
+layout: doc
+title: Judul Halaman
+section: Panduan
+order: 5
+---
+```
 
 ## Menjalankan secara lokal
 
@@ -22,3 +30,5 @@ Lihat halaman *Panduan → Menulis Artikel Baru* di dalam situs.
 bundle install
 bundle exec jekyll serve
 ```
+
+Dokumentasi lengkap ada di dalam situs, bagian *Panduan*.
