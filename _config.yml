@@ -1,0 +1,28 @@
+title: Knowledge Base
+description: Pusat dokumentasi dan pengetahuan tim kami
+# Ganti dengan URL GitHub Pages kamu
+url: "https://wizardbank.github.io/"
+baseurl: "/cobadocs"   # kosongkan ("") jika repo bernama USERNAME.github.io
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+search_enabled: true
+heading_anchors: true
+back_to_top: true
+back_to_top_text: "Kembali ke atas"
+color_scheme: light   # ganti ke "dark" untuk mode gelap
+
+footer_content: "Dibuat dengan Markdown dan GitHub Pages."
+
+aux_links:
+  "Repositori GitHub":
+    - "https://github.com/wizardbank/cobadocs"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
