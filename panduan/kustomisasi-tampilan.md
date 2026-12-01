@@ -12,7 +12,7 @@ Seluruh tampilan ditulis sendiri, jadi semua file ada di repositori ini dan bisa
 
 | Ingin mengubah | Buka file |
 |---|---|
-| Warna, font, ukuran, sudut membulat | `assets/css/style.css` (blok `:root` paling atas) |
+| Warna, font, ukuran, sudut membulat | `assets/css/style.css` (blok `:root` dan `[data-theme="dark"]` paling atas) |
 | Kerangka seluruh halaman (`<head>`, footer) | `_layouts/default.html` |
 | Tata letak halaman dokumentasi | `_layouts/doc.html` |
 | Tata letak beranda | `_layouts/home.html` |
@@ -23,22 +23,28 @@ Seluruh tampilan ditulis sendiri, jadi semua file ada di repositori ini dan bisa
 
 ## Mengubah warna
 
-Buka `assets/css/style.css`. Di bagian atas ada dua blok variabel: `:root` untuk mode terang dan `[data-theme="dark"]` untuk mode gelap.
+Buka `assets/css/style.css`. Di bagian atas ada dua blok token: `:root` untuk mode terang dan `[data-theme="dark"]` untuk mode gelap. Namanya mengikuti konvensi shadcn/ui, dan nilainya memakai format `oklch`.
 
 ```css
 :root {
-  --bg: #fbf9f4;        /* latar halaman */
-  --text: #2b2a27;      /* warna teks */
-  --accent: #c2410c;    /* warna aksen: tautan, tombol, menu aktif */
-  --accent-soft: #fdeadb;
+  --background: oklch(1 0 0);                  /* latar halaman */
+  --foreground: oklch(0.3211 0 0);             /* warna teks */
+  --primary: oklch(0.6231 0.188 259.8145);     /* tombol dan aksen utama */
+  --accent: oklch(0.9514 0.025 236.8242);      /* latar lembut: menu aktif, hover */
+  --muted-foreground: oklch(0.551 0.0234 264.3637); /* teks redup */
 }
 ```
 
-Mengganti `--accent` saja sudah cukup untuk mengubah kesan keseluruhan situs. Ingat untuk mengubahnya juga di blok mode gelap.
+Untuk mengganti tema, tempel token baru dari generator seperti shadcnblocks.com ke dua blok tersebut. Warna tautan memakai `--link`, yang sengaja dibuat sedikit lebih gelap dari `--primary` agar mudah dibaca.
 
 ## Mengubah font
 
-Font saat ini memakai font bawaan perangkat, jadi tidak ada yang diunduh dan situs tetap cepat. Untuk menggantinya, ubah `--font-sans`, `--font-serif`, atau `--font-mono` di `:root`. Jika ingin font dari Google Fonts, tambahkan tag `<link>` di `_layouts/default.html` sebelum baris `style.css`.
+Font dimuat dari Google Fonts lewat tag `<link>` di `_layouts/default.html`: Inter untuk teks, JetBrains Mono untuk kode, dan Source Serif 4 untuk kutipan. Untuk mengganti font:
+
+1. Ubah alamat Google Fonts di `_layouts/default.html`.
+2. Ubah `--font-sans`, `--font-serif`, atau `--font-mono` di `:root`.
+
+Jika font gagal dimuat, browser otomatis memakai font bawaan perangkat.
 
 ## Mengubah tata letak
 
