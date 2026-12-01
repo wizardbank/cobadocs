@@ -186,11 +186,23 @@
       var items = panel.querySelectorAll('a.result');
       var target = items[active >= 0 ? active : 0];
       if (target) { e.preventDefault(); window.location.href = target.href; }
-    } else if (e.key === 'Escape') { panel.classList.remove('open'); input.blur(); }
+    } else if (e.key === 'Escape') { closeSearch(); input.blur(); }
   });
 
+  /* Pencarian versi mobile: tombol ikon membuka kolom pencarian selebar header */
+  var searchBtn = document.getElementById('search-btn');
+  var searchClose = document.getElementById('search-close');
+  function openSearch() { document.body.classList.add('search-open'); input.focus(); }
+  function closeSearch() {
+    document.body.classList.remove('search-open');
+    panel.classList.remove('open');
+  }
+  if (searchBtn) searchBtn.addEventListener('click', openSearch);
+  if (searchClose) searchClose.addEventListener('click', function () { input.value = ''; closeSearch(); });
+
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.search')) panel.classList.remove('open');
+    if (e.target.closest('#search-btn')) return;
+    if (!e.target.closest('.search')) closeSearch();
   });
 
   document.addEventListener('keydown', function (e) {

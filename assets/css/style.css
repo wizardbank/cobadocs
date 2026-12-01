@@ -57,6 +57,7 @@
   --header-h: 60px;
   --bg-translucent: color-mix(in oklch, var(--background) 85%, transparent);
   --mark: color-mix(in oklch, var(--primary) 20%, transparent);
+  --text-muted: oklch(0.47 0.0158 254.6546); /* lebih gelap dari --muted-foreground agar terbaca */
   --link: var(--chart-5); /* versi lebih gelap (terang) / lebih terang (gelap) agar kontras teks tautan terjaga */
 
   --tok-comment: oklch(0.62 0.015 255);
@@ -103,6 +104,7 @@
   --sidebar-border: oklch(0.2998 0.0084 255.5649);
   --sidebar-ring: oklch(0.5895 0.1791 31.9223);
 
+  --text-muted: oklch(0.74 0.0106 267.3329);
   --tok-comment: oklch(0.62 0.014 260);
   --tok-keyword: oklch(0.80 0.09 28);
   --tok-string: oklch(0.78 0.12 155);
@@ -141,7 +143,7 @@ kbd {
   border-bottom-width: 2px;
   border-radius: 6px;
   background: var(--card);
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 .skip {
@@ -261,8 +263,8 @@ kbd {
 .result:hover, .result.active { background: var(--accent); }
 .r-title { display: block; font-weight: 600; font-size: 0.95rem; }
 .r-sec { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--primary); margin: 0.1rem 0; }
-.r-snip { display: block; font-size: 0.84rem; color: var(--muted-foreground); line-height: 1.5; }
-.no-result { padding: 0.8rem; color: var(--muted-foreground); font-size: 0.9rem; }
+.r-snip { display: block; font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+.no-result { padding: 0.8rem; color: var(--text-muted); font-size: 0.9rem; }
 mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
 
 /* ---------- Layout dokumen ---------- */
@@ -300,21 +302,21 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 .doc-main { min-width: 0; padding: 2.5rem 2.5rem 4rem; }
 
 .toc-wrap { padding: 2.5rem 1rem 2rem 0; }
 .toc { position: sticky; top: calc(var(--header-h) + 2rem); }
-.toc-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 0.6rem; }
+.toc-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
 .toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
 .toc a {
   display: block;
   margin-left: -1px;
   padding: 0.22rem 0 0.22rem 0.9rem;
   border-left: 2px solid transparent;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   text-decoration: none;
   font-size: 0.85rem;
   line-height: 1.4;
@@ -345,7 +347,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   margin: 0 0 0.6rem;
 }
 
-.lead { font-size: 1.15rem; color: var(--muted-foreground); margin-top: 0; }
+.lead { font-size: 1.15rem; color: var(--text-muted); margin-top: 0; }
 
 .prose h2 {
   font-family: var(--font-display);
@@ -360,7 +362,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 
 .prose .anchor {
   margin-left: 0.4rem;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   text-decoration: none;
   opacity: 0;
   font-weight: 400;
@@ -376,7 +378,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   margin: 1.4em 0;
   padding: 0.2em 1.2em;
   border-left: 3px solid var(--border);
-  color: var(--muted-foreground);
+  color: var(--text-muted);
 }
 
 /* Tabel */
@@ -425,7 +427,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   border: 1px solid var(--border);
   border-radius: 7px;
   background: var(--card);
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   font: 0.75rem var(--font-sans);
   cursor: pointer;
   opacity: 0;
@@ -488,11 +490,11 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 }
 .pager-link:hover { border-color: var(--primary); transform: translateY(-2px); }
 .pager-link.next { text-align: right; grid-column: 2; }
-.pager-label { display: block; font-size: 0.78rem; color: var(--muted-foreground); }
+.pager-label { display: block; font-size: 0.78rem; color: var(--text-muted); }
 .pager-title { display: block; font-weight: 600; color: var(--primary); }
 
 .edit-link { max-width: 740px; margin-top: 1.5rem; font-size: 0.88rem; }
-.edit-link a { color: var(--muted-foreground); }
+.edit-link a { color: var(--text-muted); }
 
 /* ---------- Beranda ---------- */
 .hero {
@@ -509,7 +511,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   margin: 0 0 1rem;
 }
 .hero-actions { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
-.hero-hint { color: var(--muted-foreground); font-size: 0.9rem; }
+.hero-hint { color: var(--text-muted); font-size: 0.9rem; }
 
 .btn {
   display: inline-block;
@@ -549,7 +551,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 }
 .card-list a:hover { background: var(--accent); }
 .card-link-title { display: block; font-weight: 600; }
-.card-link-desc { display: block; font-size: 0.88rem; color: var(--muted-foreground); }
+.card-link-desc { display: block; font-size: 0.88rem; color: var(--text-muted); }
 
 .home-prose { margin: 0 auto; padding: 1rem 1.25rem 4rem; }
 
@@ -561,7 +563,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
   border-top: 1px solid var(--border);
   padding: 1.5rem;
   text-align: center;
-  color: var(--muted-foreground);
+  color: var(--text-muted);
   font-size: 0.88rem;
 }
 
@@ -651,3 +653,63 @@ a { color: var(--link); }
 .prose p.warning { --c: var(--destructive); --c-bg: color-mix(in oklch, var(--destructive) 8%, transparent); }
 
 .hero { background: radial-gradient(60% 90% at 50% 0%, color-mix(in oklch, var(--primary) 11%, transparent), transparent); }
+
+/* =========================================================
+   Penyempurnaan tampilan mobile
+   ========================================================= */
+.brand { min-width: 0; }
+.brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-grid { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.search-btn, .search-close { display: none; }
+
+/* Layar sentuh: petunjuk pintasan keyboard tidak relevan */
+@media (hover: none) {
+  .search-key, .hero-hint { display: none; }
+}
+
+@media (max-width: 860px) {
+  .sidebar a { padding: 0.6rem 0.75rem; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .site-header { gap: 0.5rem; padding: 0 0.75rem; }
+
+  /* Pencarian: ikon di header, membuka kolom selebar header */
+  .search-btn { display: inline-grid; }
+  .search {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: var(--header-h);
+    padding: 0 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--background);
+  }
+  .search-open .search { display: flex; }
+  .search input { flex: 1; min-width: 0; height: 40px; padding: 0 0.9rem; font-size: 16px; }
+  .search-key { display: none; }
+  .search-close { display: inline-grid; }
+  .search-results { left: 0.75rem; right: 0.75rem; top: calc(100% + 4px); max-height: 60vh; }
+
+  /* Beranda */
+  .hero { padding: 3rem 1.25rem 2rem; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .lead { font-size: 1.02rem; }
+  .hero-hint { display: none; }
+  .home-grid { padding: 0.5rem 1rem 1.5rem; gap: 1rem; }
+  .card { padding: 1.1rem; }
+
+  /* Halaman dokumentasi */
+  .doc-main { padding: 1.5rem 1rem 3rem; }
+  .prose h2 { font-size: 1.35rem; }
+  .highlighter-rouge pre { font-size: 0.8rem; padding: 0.85rem 0.9rem; }
+}
+
+@media (max-width: 380px) {
+  .gh-btn { display: none; }
+}
